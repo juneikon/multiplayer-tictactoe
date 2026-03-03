@@ -77,7 +77,7 @@ ASGI_APPLICATION = 'gameplatform.asgi.application'
 
 CHANNEL_LAYERS = {
     'default': {
-        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
             'hosts': [('127.0.0.1', 6379)],
         },
@@ -90,8 +90,12 @@ CHANNEL_LAYERS = {
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'game_db',
+        'USER': 'game_user',
+        'PASSWORD': 'happy_password_parker',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 

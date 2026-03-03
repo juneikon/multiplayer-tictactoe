@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe</title>
+</head>
+<body>
+
+<h2>Room: {{ room_id }}</h2>
+
+<div id="board">
+    {% for i in "012345678" %}
+        <button onclick="makeMove({{ forloop.counter0 }})" id="cell{{ forloop.counter0 }}">-</button>
+        {% if forloop.counter|divisibleby:3 %}<br>{% endif %}
+    {% endfor %}
+</div>
+
+<script>
+    const roomId = "{{ room_id }}";
+    const socket = new WebSocket(
+        'ws://' + window.location.host + '/ws/game/' + roomId + '/'
+    );
+
+    socket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        document.getElementById("cell" + data.position).innerText = "X";
+    };
+
+    function makeMove(position) {
+        socket.send(JSON.stringify({
+            'position': position
+        }));
+    }
+</script>
+
+</body>
+</html>
